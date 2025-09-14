@@ -15,20 +15,19 @@ type Props = {
 const CommentCard: React.FC<Props> = ({ comment }) => {
 
     const { removeComment } = useCommentStore();
-    const { setPaths, setCanvasDisplayed } = useDrawingStore();
+    const { setPaths, setCanvasDisplayed, setIsShowCanvasFromCommentCard } = useDrawingStore();
 
-    const [isDrawingVisible, setIsDrawingVisible] = React.useState(false);
 
     const handleCanvasShow = (paths?: Path[] | undefined) => {
         setPaths(paths ?? []);
         setCanvasDisplayed(true);
-        setIsDrawingVisible(true);
+        setIsShowCanvasFromCommentCard(true);
     };
 
     const handleCanvasHide = () => {
         setPaths([]);
         setCanvasDisplayed(false);
-        setIsDrawingVisible(false);
+
     };
 
     const handleCommentDelete = (commentID: string) => {
@@ -38,7 +37,7 @@ const CommentCard: React.FC<Props> = ({ comment }) => {
 
     return (
         <View
-            className={`flex-row gap-3 py-4 px-4 rounded-lg bg-white`}
+            className="flex-row gap-3 rounded-3xl py-4 px-4 shadow-lg bg-white"
         >
             <Image source={{ uri: "https://i.pravatar.cc/100" }} className="w-8 h-8 rounded-full" />
             <View className="flex-1">
@@ -55,23 +54,13 @@ const CommentCard: React.FC<Props> = ({ comment }) => {
                     <Text className="text-black mt-1">{comment.comment}</Text>
                 )}
                 {comment.drawingPath && comment.drawingPath.length > 0 && (
-                    isDrawingVisible ? (
-                        <Pressable className="mt-2" onPress={handleCanvasHide}>
-                            <Ionicons
-                                name="unlink-sharp"
-                                size={24}
-                                color={comment.drawingPath[0].color}
-                            />
-                        </Pressable>
-                    ) : (
-                        <Pressable className="mt-2" onPress={() => handleCanvasShow(comment.drawingPath)}>
-                            <Ionicons
-                                name="link-sharp"
-                                size={24}
-                                color={comment.drawingPath[0].color}
-                            />
-                        </Pressable>
-                    )
+                    <Pressable className="mt-2" onPress={() => handleCanvasShow(comment.drawingPath)}>
+                        <Ionicons
+                            name="link-sharp"
+                            size={24}
+                            color={comment.drawingPath[0].color}
+                        />
+                    </Pressable>
                 )}
 
                 <TouchableOpacity className="mt-2">

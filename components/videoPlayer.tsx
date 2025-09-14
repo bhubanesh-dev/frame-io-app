@@ -1,18 +1,24 @@
 import useCommentStore from "@/store/comment.store";
 import { useDrawingStore } from "@/store/drawBoard.store";
-import { formatTime } from "@/utils/utils";
+import { convertToSeconds, formatTime } from "@/utils/utils";
 import { useVideoPlayer, VideoView } from "expo-video";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 import DrawingCanvas from "./drwaingCanvas";
 
 type VideoPlayerProps = {
-    source: any; 
+    source: any;
 };
 
 const VideoPlayer: React.FC<VideoPlayerProps> = ({ source }) => {
     const [loading, setLoading] = useState(true);
     const { setTimeStamp } = useCommentStore();
+
+    const isShowCanvasFromCommentCard: boolean = useDrawingStore((state) => state.isShowCanvasFromCommentCard);
+    const isCanvasDisplayed = useDrawingStore((state) => state.isCanvasDisplayed);
+
+    const { setIsShowCanvasFromCommentCard, setCanvasDisplayed, setPaths } = useDrawingStore();
+
 
     const player = useVideoPlayer(source, (p) => {
         p.loop = true;
@@ -35,7 +41,25 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ source }) => {
     }, [player]);
 
 
-    const isCanvasDisplayed  = useDrawingStore((state) => state.isCanvasDisplayed);
+    useEffect(() => {
+        if (isShowCanvasFromCommentCard) {
+            const seconds = convertToSeconds(useCommentStore.getState().timeStamp);
+            console.log("Seeking to seconds:", seconds);
+
+            player.currentTime = seconds;
+
+            const timeOut = setTimeout(() => {
+                setPaths([]);
+                setCanvasDisplayed(false);
+                setIsShowCanvasFromCommentCard(false);
+
+            }, 2000);
+            return () => {
+                clearTimeout(timeOut);
+            };
+        }
+    }, [isShowCanvasFromCommentCard]);
+
 
     return (
         <View className="py-4 items-center rounded-xl">

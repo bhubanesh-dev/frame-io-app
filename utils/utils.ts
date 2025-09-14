@@ -10,6 +10,8 @@ export const formatTime = (seconds: number) => {
     .toString()
     .padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
 };
+
+
 export function formatDays(date: Date) {
     const now = new Date();
     const diffMs = now.getTime() - date.getTime();
@@ -28,5 +30,17 @@ export function formatDays(date: Date) {
         return "Just now";
     }
 }
+
+
+export const convertToSeconds = (time: string): number => {
+  const [days, hours, minutes, secs] = time.split(":").map(Number);
+
+  return (
+    days * 24 * 3600 +
+    hours * 3600 +
+    minutes * 60 +
+    secs
+  );
+};
 
 

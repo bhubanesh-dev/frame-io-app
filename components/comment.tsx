@@ -5,13 +5,16 @@ import { useDrawingStore } from "@/store/drawBoard.store";
 import { formatDays } from "@/utils/utils";
 import { useState } from "react";
 import { Image, Keyboard, Pressable, Text, TextInput, TouchableOpacity, View } from "react-native";
+
 import ColorPicker from "./colorPicker";
+
 
 export default function CommentFooter() {
 
     const [message, setMessage] = useState<string>("");
     const [isCOlorPickerOpen, setIsColorPickerOpen] = useState(false);
 
+    const { setTimeStamp } = useCommentStore();
     const timeStamp = useCommentStore((state) => state.timeStamp);
     const { setCanvasDisplayed, paths, reset } = useDrawingStore();
     const { addComment } = useCommentStore();
@@ -30,20 +33,32 @@ export default function CommentFooter() {
             drawingPath: paths.length > 0 ? paths : undefined,
         };
         setMessage("");
+        setTimeStamp("0:00:00:00");
         Keyboard.dismiss();
         addComment(newComment);
         reset();
     };
-    const handleColorPicker = () => {
+
+    const handleColorPickerShow = () => {
         setIsColorPickerOpen(!isCOlorPickerOpen);
         setCanvasDisplayed(true);
+    }
+
+    const handleColorPickerSubmit = () => {
+        setIsColorPickerOpen(false);
+        if (paths.length === 0) {
+            setCanvasDisplayed(false);
+        }
+        else {
+            setCanvasDisplayed(true);
+        }
     }
 
     const handleColorReset = () => {
         setIsColorPickerOpen(false);
         setCanvasDisplayed(false);
     }
-
+    
     return (
         <View>
             <View className="bg-white p-4 border-t border-gray-200">
@@ -67,18 +82,22 @@ export default function CommentFooter() {
                         <Text className="ml-2 text-sm text-gray-700">{timeStamp}</Text>
                     </TouchableOpacity>
 
-
-                    <Pressable className="mx-4 p-2 border border-gray-300 rounded-lg" onPress={() => handleColorPicker()}>
-                        {isCOlorPickerOpen ?
-                            <Ionicons name="checkmark-sharp" size={16} /> :
-                            <Ionicons name="pencil" size={16} />}
-                    </Pressable>
+                    {isCOlorPickerOpen ?
+                        <Pressable className="mx-4 p-2 border border-gray-300 rounded-lg" onPress={() => handleColorPickerSubmit()}>
+                            <Ionicons name="checkmark-sharp" size={16} />
+                        </Pressable>
+                        :
+                        <Pressable className="mx-4 p-2 border border-gray-300 rounded-lg" onPress={() => handleColorPickerShow()}>
+                            <Ionicons name="pencil" size={16} />
+                        </Pressable>
+                    }
 
                     <TouchableOpacity className="bg-green-600 px-5 py-2 rounded-lg" onPress={() => handleAddComment()}>
                         <Text className="text-white font-medium" > Comment</Text>
                     </TouchableOpacity>
                 </View>
             </View >
+            
             {isCOlorPickerOpen && (
                 <View
                     className="bg-white/80 border-2 border-gray-700/40 h-16 w-full p-2 rounded-2xl absolute top-2 items-center justify-center"

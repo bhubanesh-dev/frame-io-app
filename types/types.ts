@@ -25,6 +25,7 @@ export type Path = {
 
 export type DrawingState = {
     isCanvasDisplayed: boolean;
+    isShowCanvasFromCommentCard: boolean;
     paths: Path[];
     currentPath: string;
     selectedColor: string;
@@ -33,5 +34,6 @@ export type DrawingState = {
     endPath: () => void;
     reset: () => void;
     setCanvasDisplayed: (displayed: boolean) => void;
+    setIsShowCanvasFromCommentCard: (show:boolean) => void;
     setPaths: (newPaths: Path[]) => void;
 };

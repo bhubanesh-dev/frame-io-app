@@ -6,10 +6,12 @@ import { create } from "zustand";
 
 export const useDrawingStore = create<DrawingState>((set, get) => ({
     isCanvasDisplayed: false,
+    isShowCanvasFromCommentCard: false,
     paths: [],
     currentPath: "",
     selectedColor: "red",
     setCanvasDisplayed: (displayed) => set({ isCanvasDisplayed: displayed }),
+    setIsShowCanvasFromCommentCard: (show:boolean) => set({ isShowCanvasFromCommentCard: show }),   
     setColor: (c) => set({ selectedColor: c }),
     addPoint: (x, y) =>
         set((state) => ({
