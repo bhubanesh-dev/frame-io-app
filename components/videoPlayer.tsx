@@ -1,18 +1,36 @@
+import useCommentStore from "@/store/comment.store";
+import { formatTime } from "@/utils/utils";
 import { useVideoPlayer, VideoView } from "expo-video";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 
 type VideoPlayerProps = {
-    source: string;
+    source: any; // allow both require() and uri
 };
 
 const VideoPlayer: React.FC<VideoPlayerProps> = ({ source }) => {
     const [loading, setLoading] = useState(true);
+    const { setTimeStamp } = useCommentStore();
 
     const player = useVideoPlayer(source, (p) => {
         p.loop = true;
         p.play();
     });
+
+    useEffect(() => {
+        if (!player) return;
+        const onPlayingChange = (payload: { isPlaying: boolean }) => {
+            if (!payload.isPlaying) {
+                const formatted = formatTime(player.currentTime);
+                setTimeStamp(formatted);
+            }
+        };
+
+        player.addListener("playingChange", onPlayingChange);
+        return () => {
+            player.removeListener("playingChange", onPlayingChange);
+        };
+    }, [player]);
 
     return (
         <View className="py-4 items-center rounded-xl">

@@ -7,5 +7,12 @@ export type Comment = {
   };
   commentTime: string;
   timeStamp?: string;
-  isHighlighted?: boolean;
 };
+
+export type CommentState = {
+    comments: Comment[];
+    timeStamp: string;
+    setTimeStamp: (timeStamp: string) => void;
+    addComment: (comment: Comment) => void;
+    removeComment: (commentID: string) => void;
+}

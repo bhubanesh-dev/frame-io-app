@@ -13,7 +13,7 @@ type Props = {
 const CommentCard: React.FC<Props> = ({ comment }) => {
     return (
         <View
-            className={`flex-row gap-3 py-4 px-4 rounded-lg ${comment.isHighlighted ? "bg-green-50" : "bg-white/50"}`}
+            className={`flex-row gap-3 py-4 px-4 rounded-lg bg-white`}
         >
             <Image source={{ uri: "https://i.pravatar.cc/100" }} className="w-8 h-8 rounded-full" />
             <View className="flex-1">
