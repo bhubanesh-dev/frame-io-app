@@ -7,6 +7,7 @@ export type Comment = {
     };
     commentTime: string;
     timeStamp?: string;
+    drawingPath?: Path[] | undefined;
 };
 
 export type CommentState = {

@@ -12,7 +12,8 @@ export default function CommentFooter() {
     const [isCOlorPickerOpen, setIsColorPickerOpen] = useState(false);
 
     const timeStamp = useCommentStore((state) => state.timeStamp);
-    const { setCanvasDisplayed } = useDrawingStore();
+    const { setCanvasDisplayed, paths,reset } = useDrawingStore();
+   
 
     const { addComment } = useCommentStore();
 
@@ -27,15 +28,16 @@ export default function CommentFooter() {
             },
             commentTime: new Date().toLocaleTimeString(),
             timeStamp: timeStamp,
+            drawingPath: paths.length > 0 ? paths : undefined,
         };
-        setMessage("");
+        setMessage(" ");
         Keyboard.dismiss();
         addComment(newComment);
+        reset();
     };
     const handleColorPicker = () => {
         setIsColorPickerOpen(!isCOlorPickerOpen);
         setCanvasDisplayed(true);
-
     }
 
     const handleColorReset = () => {
