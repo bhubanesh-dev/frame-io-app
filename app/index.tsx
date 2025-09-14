@@ -13,7 +13,7 @@ export default function Index() {
   const { comments } = useCommentStore();
 
   return (
-    <SafeAreaView className="flex-1  bg-slate-100">
+    <SafeAreaView className="flex-1  bg-slate-100/80">
 
       <KeyboardAvoidingView behavior="padding" className="flex-1">
         <Text className="text-center mt-3  text-xl font-medium">

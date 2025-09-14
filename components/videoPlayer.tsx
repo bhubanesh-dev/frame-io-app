@@ -7,7 +7,7 @@ import { ActivityIndicator, View } from "react-native";
 import DrawingCanvas from "./drwaingCanvas";
 
 type VideoPlayerProps = {
-    source: any; // allow both require() and uri
+    source: any; 
 };
 
 const VideoPlayer: React.FC<VideoPlayerProps> = ({ source }) => {

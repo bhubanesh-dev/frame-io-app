@@ -1,4 +1,4 @@
-import { DrawingState } from "@/types/types";
+import { DrawingState,Path } from "@/types/types";
 import { create } from "zustand";
 
 
@@ -28,4 +28,5 @@ export const useDrawingStore = create<DrawingState>((set, get) => ({
         }
     },
     reset: () => set({ paths: [], currentPath: "" }),
+    setPaths: (newPaths: Path[]) => set({ paths: newPaths }),
 }));

@@ -19,7 +19,6 @@ const DrawingCanvas = () => {
 
   return (
     <View style={StyleSheet.absoluteFill} {...panResponder.panHandlers}>
-      {/* Canvas */}
       <Canvas style={{ flex: 1 }}>
         {paths.map((p, i) => (
           <Path

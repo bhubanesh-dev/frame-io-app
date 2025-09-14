@@ -33,4 +33,5 @@ export type DrawingState = {
     endPath: () => void;
     reset: () => void;
     setCanvasDisplayed: (displayed: boolean) => void;
+    setPaths: (newPaths: Path[]) => void;
 };

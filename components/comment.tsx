@@ -2,6 +2,7 @@ import useCommentStore from "@/store/comment.store";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { useDrawingStore } from "@/store/drawBoard.store";
+import { formatDays } from "@/utils/utils";
 import { useState } from "react";
 import { Image, Keyboard, Pressable, Text, TextInput, TouchableOpacity, View } from "react-native";
 import ColorPicker from "./colorPicker";
@@ -12,9 +13,7 @@ export default function CommentFooter() {
     const [isCOlorPickerOpen, setIsColorPickerOpen] = useState(false);
 
     const timeStamp = useCommentStore((state) => state.timeStamp);
-    const { setCanvasDisplayed, paths,reset } = useDrawingStore();
-   
-
+    const { setCanvasDisplayed, paths, reset } = useDrawingStore();
     const { addComment } = useCommentStore();
 
     const handleAddComment = () => {
@@ -26,11 +25,11 @@ export default function CommentFooter() {
                 name: "John Doe",
                 profile: "https://i.pravatar.cc/100",
             },
-            commentTime: new Date().toLocaleTimeString(),
+            commentTime: formatDays(new Date()),
             timeStamp: timeStamp,
             drawingPath: paths.length > 0 ? paths : undefined,
         };
-        setMessage(" ");
+        setMessage("");
         Keyboard.dismiss();
         addComment(newComment);
         reset();
