@@ -1,12 +1,12 @@
 export type Comment = {
-  commentID: string;
-  comment: string;
-  commenter: {
-    name: string;
-    profile: string;
-  };
-  commentTime: string;
-  timeStamp?: string;
+    commentID: string;
+    comment: string;
+    commenter: {
+        name: string;
+        profile: string;
+    };
+    commentTime: string;
+    timeStamp?: string;
 };
 
 export type CommentState = {
@@ -16,3 +16,20 @@ export type CommentState = {
     addComment: (comment: Comment) => void;
     removeComment: (commentID: string) => void;
 }
+export type Path = {
+    color: string;
+    points: string;
+};
+
+
+export type DrawingState = {
+    isCanvasDisplayed: boolean;
+    paths: Path[];
+    currentPath: string;
+    selectedColor: string;
+    setColor: (c: string) => void;
+    addPoint: (x: number, y: number) => void;
+    endPath: () => void;
+    reset: () => void;
+    setCanvasDisplayed: (displayed: boolean) => void;
+};

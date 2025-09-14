@@ -1,8 +1,10 @@
 import useCommentStore from "@/store/comment.store";
+import { useDrawingStore } from "@/store/drawBoard.store";
 import { formatTime } from "@/utils/utils";
 import { useVideoPlayer, VideoView } from "expo-video";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
+import DrawingCanvas from "./drwaingCanvas";
 
 type VideoPlayerProps = {
     source: any; // allow both require() and uri
@@ -32,6 +34,9 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ source }) => {
         };
     }, [player]);
 
+
+    const isCanvasDisplayed  = useDrawingStore((state) => state.isCanvasDisplayed);
+
     return (
         <View className="py-4 items-center rounded-xl">
             {loading && (
@@ -48,6 +53,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ source }) => {
                 onFirstFrameRender={() => setLoading(false)}
                 nativeControls
             />
+            {isCanvasDisplayed && <DrawingCanvas />}
         </View>
     );
 };

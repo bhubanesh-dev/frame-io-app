@@ -1,14 +1,20 @@
 import useCommentStore from "@/store/comment.store";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
+import { useDrawingStore } from "@/store/drawBoard.store";
 import { useState } from "react";
-import { Image, Keyboard, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Image, Keyboard, Pressable, Text, TextInput, TouchableOpacity, View } from "react-native";
+import ColorPicker from "./colorPicker";
 
 export default function CommentFooter() {
 
     const [message, setMessage] = useState<string>("");
-    const { addComment } = useCommentStore();
+    const [isCOlorPickerOpen, setIsColorPickerOpen] = useState(false);
+
     const timeStamp = useCommentStore((state) => state.timeStamp);
+    const { setCanvasDisplayed } = useDrawingStore();
+
+    const { addComment } = useCommentStore();
 
     const handleAddComment = () => {
         if (message.trim().length === 0) return;
@@ -26,8 +32,19 @@ export default function CommentFooter() {
         Keyboard.dismiss();
         addComment(newComment);
     };
+    const handleColorPicker = () => {
+        setIsColorPickerOpen(!isCOlorPickerOpen);
+        setCanvasDisplayed(true);
+
+    }
+
+    const handleColorReset = () => {
+        setIsColorPickerOpen(false);
+        setCanvasDisplayed(false);
+    }
+
     return (
-        <>
+        <View>
             <View className="bg-white p-4 border-t border-gray-200">
                 <View className="flex-row items-center mb-3">
                     <Image
@@ -44,22 +61,29 @@ export default function CommentFooter() {
                 </View>
 
                 <View className="flex-row items-center justify-between">
-
                     <TouchableOpacity className="flex-row items-center px-3 py-2 border border-gray-300 rounded-lg">
                         <Ionicons name="time-outline" size={16} />
                         <Text className="ml-2 text-sm text-gray-700">{timeStamp}</Text>
                     </TouchableOpacity>
 
 
-                    <TouchableOpacity className="mx-4 p-2 border border-gray-300 rounded-lg">
-                        <Ionicons name="pencil" size={16} />
-                    </TouchableOpacity>
+                    <Pressable className="mx-4 p-2 border border-gray-300 rounded-lg" onPress={() => handleColorPicker()}>
+                        {isCOlorPickerOpen ?
+                            <Ionicons name="checkmark-sharp" size={16} /> :
+                            <Ionicons name="pencil" size={16} />}
+                    </Pressable>
 
                     <TouchableOpacity className="bg-green-600 px-5 py-2 rounded-lg" onPress={() => handleAddComment()}>
                         <Text className="text-white font-medium" > Comment</Text>
                     </TouchableOpacity>
                 </View>
             </View >
-        </>
+            {isCOlorPickerOpen && (
+                <View
+                    className="bg-white/80 border-2 border-gray-700/40 h-16 w-full p-2 rounded-2xl absolute top-2 items-center justify-center"
+                >
+                    <ColorPicker onReset={() => handleColorReset()} />
+                </View>)}
+        </View>
     );
 }
