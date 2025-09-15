@@ -14,20 +14,13 @@ type Props = {
 };
 const CommentCard: React.FC<Props> = ({ comment }) => {
 
-    const { removeComment } = useCommentStore();
-    const { setPaths, setCanvasDisplayed, setIsShowCanvasFromCommentCard } = useDrawingStore();
-
+    const { removeComment,setTimeStamp } = useCommentStore();
+    const { setPaths, setIsShowCanvasFromCommentCard } = useDrawingStore();
 
     const handleCanvasShow = (paths?: Path[] | undefined) => {
         setPaths(paths ?? []);
-        setCanvasDisplayed(true);
+        setTimeStamp(comment.timeStamp ?? "0:00:00:00");
         setIsShowCanvasFromCommentCard(true);
-    };
-
-    const handleCanvasHide = () => {
-        setPaths([]);
-        setCanvasDisplayed(false);
-
     };
 
     const handleCommentDelete = (commentID: string) => {

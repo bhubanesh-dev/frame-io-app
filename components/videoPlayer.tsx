@@ -44,16 +44,17 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ source }) => {
     useEffect(() => {
         if (isShowCanvasFromCommentCard) {
             const seconds = convertToSeconds(useCommentStore.getState().timeStamp);
-            console.log("Seeking to seconds:", seconds);
 
             player.currentTime = seconds;
+            setCanvasDisplayed(true);
+
 
             const timeOut = setTimeout(() => {
                 setPaths([]);
                 setCanvasDisplayed(false);
                 setIsShowCanvasFromCommentCard(false);
 
-            }, 2000);
+            }, 2500);
             return () => {
                 clearTimeout(timeOut);
             };
